@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capítulo 5 — Propiedad y Poder: Ganancias Mutuas y Conflictos</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --bg2: #eeecea;
+    --bg3: #ffffff;
+    --border: rgba(0,0,0,0.12);
+    --border2: rgba(0,0,0,0.2);
+    --text: #1a1917;
+    --text2: #5a5956;
+    --text3: #8a8784;
+    --purple: #7f77dd;
+    --purple-bg: #EEEDFE;
+    --purple-text: #3C3489;
+    --green: #1D9E75;
+    --green-bg: #EAF3DE;
+    --green-text: #27500A;
+    --amber: #BA7517;
+    --amber-bg: #FAEEDA;
+    --amber-text: #633806;
+    --red: #E24B4A;
+    --red-bg: #FCEBEB;
+    --red-text: #791F1F;
+    --teal: #1D9E75;
+    --teal-bg: #E1F5EE;
+    --teal-text: #085041;
+    --blue: #185FA5;
+    --blue-bg: #E6F1FB;
+    --blue-text: #042C53;
+    --info-bg: #E6F1FB;
+    --info-border: #85B7EB;
+    --info-text: #042C53;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #181816;
+      --bg2: #222220;
+      --bg3: #2a2a28;
+      --border: rgba(255,255,255,0.1);
+      --border2: rgba(255,255,255,0.18);
+      --text: #e8e6e0;
+      --text2: #a8a6a0;
+      --text3: #6a6866;
+      --purple-bg: #26215C;
+      --purple-text: #CEC BF6;
+      --green-bg: #04342C;
+      --green-text: #9FE1CB;
+      --amber-bg: #412402;
+      --amber-text: #FAC775;
+      --red-bg: #501313;
+      --red-text: #F7C1C1;
+      --teal-bg: #04342C;
+      --teal-text: #9FE1CB;
+      --blue-bg: #042C53;
+      --blue-text: #B5D4F4;
+      --info-bg: #042C53;
+      --info-border: #185FA5;
+      --info-text: #B5D4F4;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  .header { margin-bottom: 2rem; }
+  .header h1 { font-size: 22px; font-weight: 600; margin-bottom: .3rem; }
+  .header p { font-size: 14px; color: var(--text2); }
+  .tabs { display: flex; gap: 5px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 1.5rem; }
+  .tab {
+    padding: 7px 15px; font-size: 13px; border: 1px solid transparent;
+    border-radius: var(--radius-sm); cursor: pointer; color: var(--text2);
+    background: transparent; transition: all .15s; font-family: inherit;
+  }
+  .tab:hover { color: var(--text); border-color: var(--border); }
+  .tab.on { border-color: var(--border2); background: var(--bg2); color: var(--text); font-weight: 500; }
+  .sec { display: none; } .sec.on { display: block; }
+  .card {
+    background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1rem 1.2rem; margin-bottom: 1rem; box-shadow: var(--shadow);
+  }
+  .card2 { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: 1rem; }
+  h2 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: .5rem; }
+  h3 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: .4rem; }
+  p, li { font-size: 13px; line-height: 1.7; color: var(--text2); }
+  ul { padding-left: 1.2rem; margin-bottom: .5rem; }
+  strong { color: var(--text); }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    padding: 2px 9px; border-radius: 20px; margin-right: 3px;
+  }
+  .bp { background: var(--purple-bg); color: var(--purple-text); }
+  .bg { background: var(--green-bg); color: var(--green-text); }
+  .ba { background: var(--amber-bg); color: var(--amber-text); }
+  .br { background: var(--red-bg); color: var(--red-text); }
+  .bt { background: var(--teal-bg); color: var(--teal-text); }
+  .bb { background: var(--blue-bg); color: var(--blue-text); }
+  .highlight {
+    background: var(--info-bg); border: 1px solid var(--info-border);
+    border-radius: var(--radius-sm); padding: .8rem 1rem; margin-bottom: 1rem;
+  }
+  .highlight p { color: var(--info-text); }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+  @media (max-width: 600px) { .g2, .g3 { grid-template-columns: 1fr; } }
+  .stat { text-align: center; padding: .7rem; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .sv { font-size: 14px; font-weight: 600; color: var(--text); }
+  .sl { font-size: 11px; color: var(--text2); margin-top: 3px; }
+  .expand {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: .7rem .9rem; margin-bottom: 6px; cursor: pointer; transition: border-color .15s;
+  }
+  .expand:hover { border-color: var(--border2); }
+  .etitle { font-size: 13px; font-weight: 500; color: var(--text); display: flex; justify-content: space-between; align-items: center; }
+  .earr { transition: transform .2s; font-size: 10px; color: var(--text3); }
+  .edef { font-size: 12px; color: var(--text2); margin-top: .4rem; line-height: 1.6; display: none; }
+  .expand.open .edef { display: block; }
+  .expand.open .earr { transform: rotate(90deg); }
+  .scbtn {
+    padding: 5px 12px; font-size: 12px; border: 1px solid var(--border);
+    border-radius: 20px; cursor: pointer; background: transparent; color: var(--text2);
+    margin-right: 5px; margin-bottom: 6px; transition: all .15s; font-family: inherit;
+  }
+  .scbtn.on { background: var(--bg2); border-color: var(--border2); color: var(--text); font-weight: 500; }
+  .gbar { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .gtrack { flex: 1; height: 13px; background: var(--bg2); border-radius: 2px; overflow: hidden; border: 1px solid var(--border); }
+  .gfill { height: 100%; border-radius: 2px; transition: width .6s; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 1rem; }
+  th { padding: 7px 9px; font-size: 11px; font-weight: 600; color: var(--text2); border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: .04em; text-align: left; }
+  td { padding: 7px 9px; color: var(--text2); border-bottom: 1px solid var(--border); line-height: 1.5; }
+  td:first-child { font-weight: 500; color: var(--text); }
+  .flashcard { perspective: 700px; height: 160px; cursor: pointer; margin-bottom: 10px; }
+  .fci { position: relative; width: 100%; height: 100%; transition: transform .55s; transform-style: preserve-3d; }
+  .flashcard.flip .fci { transform: rotateY(180deg); }
+  .fcf, .fcb {
+    position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center;
+  }
+  .fcf { background: var(--bg2); }
+  .fcb { background: var(--bg3); transform: rotateY(180deg); }
+  .fq { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.5; }
+  .fh { font-size: 11px; color: var(--text3); margin-top: 6px; }
+  .fa { font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .fcnav { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 1rem; }
+  .btn {
+    padding: 7px 14px; font-size: 12px; border: 1px solid var(--border2);
+    border-radius: var(--radius-sm); cursor: pointer; background: transparent;
+    color: var(--text); transition: all .15s; font-family: inherit;
+  }
+  .btn:hover { background: var(--bg2); }
+  .qbox { margin-bottom: 1.4rem; }
+  .qtxt { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: .7rem; line-height: 1.6; }
+  .opt {
+    display: flex; gap: 8px; padding: 9px 12px; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); margin-bottom: 5px; cursor: pointer;
+    font-size: 12px; color: var(--text2); line-height: 1.5; transition: all .15s;
+  }
+  .opt:hover:not(.off) { border-color: var(--border2); color: var(--text); }
+  .opt.ok { border-color: #3b6d11; background: var(--green-bg); color: var(--green-text); font-weight: 500; }
+  .opt.bad { border-color: #a32d2d; background: var(--red-bg); color: var(--red-text); }
+  .opt.off { cursor: default; }
+  .expl { font-size: 12px; padding: 8px 12px; border-radius: var(--radius-sm); margin-top: 4px; line-height: 1.6; display: none; }
+  .expl.on { display: block; }
+  .expl.ok { background: var(--green-bg); color: var(--green-text); }
+  .expl.bad { background: var(--red-bg); color: var(--red-text); }
+  .prog { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text2); margin-bottom: 1.2rem; }
+  .ptrack { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .pfill { height: 100%; background: var(--purple); border-radius: 3px; transition: width .4s; }
+  .def-row { padding: .75rem 0; border-bottom: 1px solid var(--border); }
+  .def-row:last-child { border-bottom: none; }
+  .def-sym { font-size: 14px; font-weight: 600; color: var(--text); font-family: monospace; margin-bottom: .3rem; }
+  .def-body { font-size: 12px; color: var(--text2); line-height: 1.7; }
+  .def-form { font-size: 12px; font-family: monospace; color: var(--text); background: var(--bg2); padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: .3rem; }
+  .step { display: flex; gap: 10px; margin-bottom: .8rem; align-items: flex-start; }
+  .step-num {
+    min-width: 24px; height: 24px; border-radius: 50%; background: var(--blue-bg);
+    color: var(--blue-text); font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .step-body h4 { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: .2rem; }
+  .step-body p { font-size: 12px; }
+  .warn-box { background: var(--amber-bg); border: 1px solid var(--amber); border-radius: var(--radius-sm); padding: .7rem .9rem; margin: .6rem 0; }
+  .warn-box p { color: var(--amber-text); }
+  .ok-box { background: var(--green-bg); border: 1px solid var(--green); border-radius: var(--radius-sm); padding: .7rem .9rem; margin: .6rem 0; }
+  .ok-box p { color: var(--green-text); }
+  .curvrow { padding: .7rem 0; border-bottom: 1px solid var(--border); }
+  .curvrow:last-child { border-bottom: none; }
+  .curv-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: .2rem; }
+  .curvname { font-size: 13px; font-weight: 600; color: var(--text); }
+  .cbox { padding: .9rem; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); text-align: center; }
+  .cbox .pt { font-size: 24px; font-weight: 700; margin-bottom: .2rem; }
+  .cbox .lab { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: .2rem; }
+  .cbox .sub { font-size: 11px; color: var(--text2); line-height: 1.5; }
+  .hbox { padding: .9rem; background: var(--blue-bg); border: 1px solid var(--info-border); border-radius: var(--radius); text-align: center; }
+  .hbox .pt { font-size: 24px; font-weight: 700; color: var(--blue); margin-bottom: .2rem; }
+  .eg-panel { display: none; } .eg-panel.on { display: block; }
+  .eg-btn {
+    padding: 5px 11px; font-size: 12px; border: 1px solid var(--border);
+    border-radius: 20px; cursor: pointer; background: transparent; color: var(--text2);
+    margin-right: 5px; margin-bottom: 6px; transition: all .15s; font-family: inherit;
+  }
+  .eg-btn.on { background: var(--bg2); border-color: var(--border2); color: var(--text); font-weight: 500; }
+  canvas { display: block; }
+  .score-display { text-align: center; padding: 1.5rem; background: var(--bg2); border-radius: var(--radius); margin-top: 1rem; }
+  .score-display .big { font-size: 36px; font-weight: 700; color: var(--purple); }
+  .score-display .lbl { font-size: 14px; color: var(--text2); margin-top: .3rem; }
+  footer { text-align: center; font-size: 11px; color: var(--text3); margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>Capítulo 5 — Propiedad y Poder</h1>
+  <p>Ganancias Mutuas y Conflictos · Guía completa de estudio interactiva</p>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="T('c',this)">📚 Conceptos</button>
+  <button class="tab" onclick="T('m',this)">⚙️ Modelo</button>
+  <button class="tab" onclick="T('p',this)">⚖️ Pareto & Justicia</button>
+  <button class="tab" onclick="T('g',this)">📊 Lorenz & Gini</button>
+  <button class="tab" onclick="T('v',this)">📐 Variables</button>
+  <button class="tab" onclick="T('f',this)">🃏 Flashcards</button>
+  <button class="tab" onclick="T('q',this)">✅ Quiz</button>
+</div>
+
+<!-- ===== CONCEPTOS ===== -->
+<div id="s-c" class="sec on">
+  <div class="highlight"><p><strong>Idea central:</strong> Las instituciones determinan las reglas del juego → el poder de cada actor → cómo se divide el excedente. Eficiencia y justicia son dos criterios distintos para evaluar los resultados.</p></div>
+
+  <h2 style="margin-bottom:.6rem">Definiciones clave — haz clic para expandir</h2>
+  <div id="defs"></div>
+
+  <div class="g2" style="margin-top:1rem">
+    <div class="card"><span class="badge br">Poder tipo 1</span><h3 style="margin-top:.4rem">Fijar términos</h3><p>Hacer ofertas "o lo tomas o lo dejas". Como el Proponente en el juego del ultimátum. Bruno dictando el contrato a Ángela.</p></div>
+    <div class="card"><span class="badge ba">Poder tipo 2</span><h3 style="margin-top:.4rem">Imponer costos</h3><p>Amenazar con sanciones. Bruno con un arma, o un empleador que puede despedir. Funciona sobre la opción de reserva del otro.</p></div>
+  </div>
+
+  <div class="card2">
+    <h2>Los 5 escenarios del modelo (en orden histórico)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Situación</th><th>Institución</th><th>Punto</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Ángela trabaja la tierra por su cuenta</td><td>Libre acceso a la tierra</td><td><span class="badge bg">C</span></td></tr>
+        <tr><td>2</td><td>Bruno aparece armado — coacción</td><td>Esclavitud / fuerza</td><td><span class="badge br">B</span></td></tr>
+        <tr><td>3</td><td>Estado de derecho — intercambio voluntario</td><td>Propiedad privada + ley</td><td><span class="badge bp">D</span></td></tr>
+        <tr><td>4</td><td>Legislación laboral (máx. 4h)</td><td>Ley laboral democrática</td><td><span class="badge ba">F</span></td></tr>
+        <tr><td>5</td><td>Negociación post-legislación</td><td>Legislación + negociación libre</td><td><span class="badge bb">H</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== MODELO ===== -->
+<div id="s-m" class="sec">
+  <h2 style="margin-bottom:.6rem">Selecciona un escenario</h2>
+  <div style="margin-bottom:.8rem" id="scbtns"></div>
+  <div class="card" id="sc-info"></div>
+  <div style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:1rem;background:var(--bg2)">
+    <canvas id="cv"></canvas>
+  </div>
+  <div class="card2">
+    <h2>Condición fundamental en todos los escenarios eficientes</h2>
+    <p><strong>TMS = TMT</strong> — La pendiente de la curva de indiferencia de Ángela (TMS: cuánto grano necesita para compensar 1h menos de tiempo libre) debe igualarse con la pendiente de la frontera factible (TMT: cuánto grano produce 1h más de trabajo). Cuando TMT ≠ TMS, hay excedente conjunto sin aprovechar.</p>
+  </div>
+  <div id="model-detail" class="g2"></div>
+</div>
+
+<!-- ===== PARETO Y JUSTICIA ===== -->
+<div id="s-p" class="sec">
+  <div class="highlight"><p><strong>Dos criterios independientes:</strong> La eficiencia de Pareto dice si se puede mejorar a alguien sin perjudicar a otro. La justicia dice si la distribución y el proceso son moralmente aceptables. Un resultado puede ser eficiente e injusto, o justo e ineficiente.</p></div>
+
+  <div class="g2">
+    <div class="card">
+      <span class="badge bp">Dominancia de Pareto</span>
+      <p style="margin-top:.5rem">A domina a B si al menos una parte está mejor con A y nadie está peor.</p>
+      <div class="def-form" style="margin-top:.4rem">∃i: Uᵢ(A)&gt;Uᵢ(B) y ∀j: Uⱼ(A)≥Uⱼ(B)</div>
+    </div>
+    <div class="card">
+      <span class="badge bg">Eficiencia de Pareto</span>
+      <p style="margin-top:.5rem">Asignación donde no existe alternativa que la domine. No se puede mejorar a alguien sin perjudicar a otro.</p>
+      <div class="def-form" style="margin-top:.4rem">TMS = TMT en el modelo de Ángela</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Puntos del modelo — eficiencia y justicia</h2>
+    <table>
+      <thead><tr><th>Punto</th><th>Situación</th><th>TMS=TMT</th><th>¿Eficiente?</th><th>¿Justo?</th></tr></thead>
+      <tbody>
+        <tr><td>C</td><td>Ángela independiente</td><td>Sí</td><td><span class="badge bg">Sí</span></td><td><span class="badge bg">Sí</span></td></tr>
+        <tr><td>B</td><td>Coacción (Bruno maximiza)</td><td>Sí (en restricción superv.)</td><td><span class="badge bg">Sí</span></td><td><span class="badge br">No</span></td></tr>
+        <tr><td>D</td><td>Oferta "o lo tomas o lo dejas"</td><td>Sí (en CI reserva)</td><td><span class="badge bg">Sí</span></td><td><span class="badge ba">Discutible</span></td></tr>
+        <tr><td>F</td><td>Resultado legislado (4h)</td><td>No — TMT &gt; TMS</td><td><span class="badge br">No</span></td><td><span class="badge bg">Más justo</span></td></tr>
+        <tr><td>H</td><td>Negociación post-legislación</td><td>Sí</td><td><span class="badge bg">Sí</span></td><td><span class="badge bg">Sí</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:.7rem">Los cuatro límites del criterio de Pareto</h2>
+    <div class="warn-box"><p><strong>Límite 1:</strong> Puede haber múltiples asignaciones eficientes en Pareto. C, D, B y H son todas eficientes — Pareto no elige entre ellas.</p></div>
+    <div class="warn-box"><p><strong>Límite 2:</strong> No puede comparar asignaciones eficientes entre sí. C vs D: en C Ángela está mejor pero Bruno peor. En D Bruno está mejor pero Ángela peor. Pareto no puede elegir.</p></div>
+    <div class="warn-box"><p><strong>Límite 3:</strong> Eficiente en Pareto ≠ justo. El punto B es eficiente pero Ángela apenas sobrevive. En el ultimátum, $0.01 al Receptor y $99.99 al Proponente es eficiente en Pareto.</p></div>
+    <div class="warn-box"><p><strong>Límite 4:</strong> Una asignación ineficiente puede ser socialmente preferible. F (ineficiente) puede preferirse a D (eficiente) si la sociedad valora la distribución más equitativa.</p></div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <span class="badge ba">Justicia sustantiva</span>
+      <h3 style="margin-top:.5rem">¿Qué tan desigual es el resultado?</h3>
+      <p>Evalúa la asignación final. Mide desigualdad en <strong>ingresos</strong>, <strong>felicidad</strong> o <strong>libertad</strong>. Solo necesitas conocer el resultado — no cómo se llegó a él.</p>
+    </div>
+    <div class="card">
+      <span class="badge bp">Justicia procedimental</span>
+      <h3 style="margin-top:.5rem">¿Cómo se generó la asignación?</h3>
+      <p>Evalúa las reglas del juego: <strong>voluntariedad</strong>, <strong>igualdad de oportunidades</strong>, <strong>mérito</strong>. Necesitas conocer el proceso, no solo el resultado.</p>
+    </div>
+  </div>
+
+  <div class="card2">
+    <h2>Velo de la ignorancia — Rawls (3 pasos)</h2>
+    <div class="step" style="margin-top:.6rem">
+      <div class="step-num">1</div>
+      <div class="step-body"><h4>La justicia se aplica a todos por igual</h4><p>Si intercambiáramos posiciones, aplicaríamos el mismo estándar. No hay un criterio para ricos y otro para pobres.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body"><h4>Imaginar el velo de la ignorancia</h4><p>No sabemos qué posición ocuparemos en la sociedad: rico/pobre, mayoría/minoría, sano/enfermo. En el modelo: no sabes si serás Ángela o Bruno.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body"><h4>Emitir un juicio imparcial</h4><p>Elegir las instituciones con las que te gustaría que funcionara la sociedad, sabiendo que podrías estar en cualquier posición con igual probabilidad.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:.7rem">La disyuntiva central del capítulo</h2>
+    <div style="display:grid;grid-template-columns:1fr 28px 1fr;gap:8px;align-items:center;text-align:center;margin-bottom:.8rem">
+      <div class="cbox"><div class="pt" style="color:var(--purple)">D</div><div class="lab">Intercambio voluntario</div><div class="sub">Eficiente en Pareto ✓<br>Bruno captura todo el excedente<br>Ángela exactamente en su reserva</div><div style="margin-top:.5rem"><span class="badge bg">Eficiente</span><span class="badge br" style="margin-left:3px">Injusto</span></div></div>
+      <div style="font-size:20px;color:var(--text3);text-align:center">⇄</div>
+      <div class="cbox"><div class="pt" style="color:var(--amber)">F</div><div class="lab">Legislación laboral</div><div class="sub">Ineficiente en Pareto ✗<br>TMT &gt; TMS<br>Ángela tiene renta económica</div><div style="margin-top:.5rem"><span class="badge br">Ineficiente</span><span class="badge bg" style="margin-left:3px">Más justo</span></div></div>
+    </div>
+    <div class="hbox"><div class="pt">H</div><div class="lab" style="color:var(--text)">Legislación + Negociación</div><div class="sub" style="color:var(--info-text);margin-top:.3rem">Eficiente en Pareto ✓ <em>y</em> distribución más justa ✓<br>La única solución que logra ambas cosas simultáneamente</div><div style="margin-top:.5rem"><span class="badge bg">Eficiente</span><span class="badge bg" style="margin-left:3px">Justo</span></div></div>
+  </div>
+</div>
+
+<!-- ===== LORENZ Y GINI ===== -->
+<div id="s-g" class="sec">
+  <div class="highlight"><p>La <strong>curva de Lorenz</strong> ordena a toda la población de menor a mayor ingreso en el eje X y muestra la participación acumulada en el total en el eje Y. La línea de 45° = igualdad perfecta. El <strong>coeficiente de Gini = A / (A+B)</strong>, donde A es el área entre la curva y la diagonal.</p></div>
+
+  <div style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:1rem;background:var(--bg2)">
+    <canvas id="lcv"></canvas>
+  </div>
+
+  <div class="card2">
+    <h2 style="margin-bottom:.6rem">Comparación de coeficientes de Gini</h2>
+    <div id="gbars"></div>
+  </div>
+
+  <div class="card">
+    <h2>Operación Barga — Bengala Occidental (1978)</h2>
+    <p style="margin-bottom:.6rem">Los aparceros (bargadars) pagaban 50% de su cosecha a terratenientes. La Operación Barga les permitió retener el 75%. Resultado:</p>
+    <div class="g3">
+      <div class="stat"><div class="sv">~28%</div><div class="sl">Aumento productividad agrícola</div></div>
+      <div class="stat"><div class="sv">0.40 → 0.15</div><div class="sl">Reducción coeficiente Gini</div></div>
+      <div class="stat"><div class="sv">34 años</div><div class="sl">Frente de Izquierda en el poder</div></div>
+    </div>
+    <div class="ok-box" style="margin-top:.6rem"><p>La Operación Barga es un ejemplo clave donde <strong>mayor justicia y mayor eficiencia coexistieron</strong>: más incentivos para trabajar e invertir → productividad creció ~28%.</p></div>
+  </div>
+
+  <div class="card2">
+    <h2>Fórmula exacta del coeficiente de Gini</h2>
+    <p style="margin-bottom:.4rem">Para una población grande: <span style="font-family:monospace;font-size:13px;color:var(--text)">Gini ≈ A / (A + B)</span></p>
+    <p style="margin-bottom:.4rem">Definición precisa: diferencia media relativa entre todos los pares de individuos, dividida por 2.</p>
+    <ul>
+      <li><strong>Gini = 0</strong>: igualdad perfecta — todos tienen el mismo ingreso</li>
+      <li><strong>Gini = 1</strong>: desigualdad máxima — una sola persona tiene todo</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== VARIABLES ===== -->
+<div id="s-v" class="sec">
+  <div class="highlight"><p>Todas las variables del modelo, sus definiciones formales, fórmulas y relaciones. Referencia completa para resolver ejercicios.</p></div>
+
+  <div class="card">
+    <h2>Variables de cantidad</h2>
+    <div class="def-row">
+      <div class="def-sym">h — Horas de trabajo</div>
+      <div class="def-body">Horas que Ángela dedica a trabajar la tierra por día (0 a 24). Es la variable de decisión central. <span class="badge bp">Variable de decisión</span></div>
+    </div>
+    <div class="def-row">
+      <div class="def-sym">l — Tiempo libre</div>
+      <div class="def-body">Horas que Ángela no trabaja. Se muestra en el eje X del diagrama. Más a la derecha = menos trabajo.
+        <div class="def-form">l = 24 − h</div>
+      </div>
+    </div>
+    <div class="def-row">
+      <div class="def-sym">g = f(h) — Producción de grano</div>
+      <div class="def-body">Grano producido por Ángela. La función de producción es <strong>creciente</strong> (más trabajo = más grano) y <strong>cóncava</strong> (rendimientos decrecientes). Se muestra en el eje Y.
+        <div class="def-form">g = f(h), f'(h) &gt; 0, f''(h) &lt; 0</div>
+      </div>
+    </div>
+    <div class="def-row">
+      <div class="def-sym">g_A — Grano de Ángela</div>
+      <div class="def-body">Lo que Ángela consume o retiene. Distancia vertical desde el eje X al punto donde está Ángela en el diagrama.
+        <div class="def-form">g_A = f(h) − g_B</div>
+      </div>
+    </div>
+    <div class="def-row">
+      <div class="def-sym">g_B — Grano de Bruno</div>
+      <div class="def-body">Lo que Bruno extrae o cobra de alquiler. Distancia vertical entre la frontera factible y el punto donde está Ángela.
+        <div class="def-form">g_B = f(h) − g_A</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Tasas marginales — la clave del óptimo</h2>
+    <div class="def-row">
+      <div class="def-sym">TMS — Tasa Marginal de Sustitución</div>
+      <div class="def-body">Cuántas fanegas adicionales necesita Ángela para estar igual de bien si pierde 1h de tiempo libre. Es la <strong>pendiente de la curva de indiferencia</strong>. Por cuasilinealidad, no cambia con el grano — solo depende del tiempo libre.
+        <div class="def-form">TMS = |ΔGrano / ΔTiempoLibre| a utilidad constante</div>
+        <span class="badge bp" style="margin-top:.3rem;display:inline-block">Pendiente de la curva de indiferencia</span>
+      </div>
+    </div>
+    <div class="def-row">
+      <div class="def-sym">TMT — Tasa Marginal de Transformación</div>
+      <div class="def-body">Cuántas fanegas adicionales produce Ángela si sacrifica 1h de tiempo libre para trabajar. Es la <strong>pendiente de la frontera factible</strong>. Disminuye a medida que Ángela trabaja más (rendimientos decrecientes).
+        <div class="def-form">TMT = f'(h) = |Δf(h) / Δl|</div>
+        <span class="badge bg" style="margin-top:.3rem;display:inline-block">Pendiente de la frontera factible</span>
+      </div>
+    </div>
+    <div class="def-row" style="border-bottom:none">
+      <div class="def-sym">TMS = TMT — Condición de óptimo</div>
+      <div class="def-body">Se cumple en todas las asignaciones eficientes en Pareto del modelo (C, D, B, H). Significa que la disyuntiva que Ángela está <em>dispuesta a aceptar</em> se iguala con la que la <em>tecnología le impone</em>.
+        <div class="def-form">Si TMS &lt; TMT → trabajar más produce más de lo necesario → margen de mejora</div>
+        <div class="def-form" style="margin-top:3px">Si TMS &gt; TMT → trabajar más requiere demasiado grano para compensar</div>
+        <div class="ok-box" style="margin-top:.5rem"><p>En F: TMT &gt; TMS → excedente sin aprovechar → ineficiente en Pareto → existe mejora de Pareto hacia GH.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Las cinco curvas del diagrama</h2>
+    <div class="curvrow">
+      <div class="curv-hdr"><div style="width:28px;height:3px;background:#7f77dd;border-radius:2px"></div><div class="curvname">Frontera factible</div></div>
+      <p>Máximo grano producible para cada nivel de tiempo libre. Límite tecnológico. Cóncava (rendimientos decrecientes). Su pendiente es la TMT. Puntos sobre ella: imposibles. Puntos bajo ella: factibles pero ineficientes.</p>
+    </div>
+    <div class="curvrow">
+      <div class="curv-hdr"><div style="width:28px;height:3px;border-top:3px dashed #E85D24"></div><div class="curvname">Restricción de supervivencia biológica</div></div>
+      <p>Mínimo de grano que Ángela necesita para sobrevivir y poder trabajar. Parte en Z (2.5 fanegas sin trabajar). Crece hacia la izquierda (más trabajo = más calorías necesarias). Puntos bajo ella: biológicamente imposibles.</p>
+    </div>
+    <div class="curvrow">
+      <div class="curv-hdr"><div style="width:28px;height:3px;border-top:3px dashed #1D9E75"></div><div class="curvname">Curva de indiferencia de reserva (CI₁)</div></div>
+      <p>Todas las combinaciones de grano y tiempo libre que dan a Ángela exactamente su utilidad de reserva (igual que en el punto Z). Es el umbral mínimo para que acepte trabajar. Está por encima de la restricción biológica (a lo largo de CI₁, Ángela está igual que en reserva, no solo sobreviviendo).</p>
+    </div>
+    <div class="curvrow">
+      <div class="curv-hdr"><div style="width:28px;height:3px;background:#1D9E75;border-radius:2px"></div><div class="curvname">Curvas de indiferencia superiores (CI₂, CI₃…)</div></div>
+      <p>Más arriba = mejor para Ángela. Por cuasilinealidad, son desplazamientos verticales de CI₁ — misma forma, solo más arriba. Ángela alcanza la más alta posible dado las restricciones de su escenario.</p>
+    </div>
+    <div class="curvrow" style="border-bottom:none">
+      <div class="curv-hdr"><div style="width:28px;height:4px;background:#1D9E75;border-radius:2px"></div><div class="curvname">Curva de eficiencia de Pareto (CD)</div></div>
+      <p>Segmento vertical en l = 16h (h = 8h). Une C (arriba: todo para Ángela) y D (abajo: todo para Bruno). En todos los puntos: TMS = TMT, h = 8h, g = 9 fanegas, excedente = 4.5 fanegas. Solo cambia la distribución.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FLASHCARDS ===== -->
+<div id="s-f" class="sec">
+  <p style="margin-bottom:.8rem">Haz clic en cada tarjeta para ver la respuesta.</p>
+  <div class="fcnav">
+    <button class="btn" onclick="prevF()">← Anterior</button>
+    <span id="fcn" style="font-size:12px;color:var(--text2);min-width:50px;text-align:center">1 / 12</span>
+    <button class="btn" onclick="nextF()">Siguiente →</button>
+  </div>
+  <div id="fcwrap"></div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="s-q" class="sec">
+  <div class="prog">
+    <span>Progreso</span>
+    <div class="ptrack"><div class="pfill" id="pf" style="width:0%"></div></div>
+    <span id="ps">0 / 10</span>
+  </div>
+  <div id="qw"></div>
+  <button class="btn" id="rb" onclick="resetQ()" style="display:none;margin-top:1rem">↺ Reiniciar quiz</button>
+</div>
+
+<footer>Capítulo 5 — CORE Economics · Guía de estudio interactiva · Generada con Claude</footer>
+
+</div><!-- end container -->
+
+<script>
+// ===== NAVIGATION =====
+function T(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on');
+  btn.classList.add('on');
+  if(id==='m') setTimeout(()=>renderModel(),50);
+  if(id==='g') setTimeout(()=>renderLorenz(),50);
+}
+
+// ===== CONCEPTS =====
+const defs=[
+  {t:"Instituciones",d:"Reglas escritas y no escritas que rigen qué hacen las personas en proyectos comunes y cómo se distribuyen los resultados. Son las 'reglas del juego' — determinan quién puede hacer qué y los pagos resultantes."},
+  {t:"Poder económico",d:"Capacidad de hacer y obtener lo que queremos en contraposición con las intenciones de los demás. Toma dos formas: (1) fijar términos de intercambio — oferta 'o lo tomas o lo dejas'; (2) imponer o amenazar con costos."},
+  {t:"Poder de negociación",d:"Ventaja de una persona para asegurar una mayor parte de las rentas económicas posibles. Depende de las instituciones. El Proponente en el ultimátum tiene más poder que el Receptor. Más receptores = mayor poder del proponente."},
+  {t:"Asignación",d:"Descripción de quién hace qué, las consecuencias de sus acciones, y quién obtiene qué como resultado de una interacción económica."},
+  {t:"Opción de reserva",d:"La siguiente mejor alternativa si no se llega a un acuerdo. Para Ángela: punto Z (24h libre + 2.5 fanegas del gobierno). Para Bruno: cero (si Ángela no trabaja, él no obtiene nada). Define el mínimo que cada uno aceptará."},
+  {t:"Renta económica",d:"Pago recibido por encima de lo que se obtendría en la opción de reserva. Es lo que cada parte gana del intercambio comparado con no hacerlo. La suma de todas las rentas = excedente conjunto."},
+  {t:"Excedente conjunto",d:"Suma de rentas económicas de todos los involucrados. La 'torta total' a repartir. Se maximiza cuando TMS = TMT (sobre la curva de eficiencia de Pareto CD). En el modelo = 4.5 fanegas con 8h de trabajo."},
+  {t:"Cuasilinealidad de preferencias",d:"La utilidad de Ángela es lineal en grano: U = g_A + v(l). Esto implica que su TMS no cambia con la cantidad de grano que consume — solo depende del tiempo libre. Por eso siempre elige 8h donde TMS=TMT, sin importar cuánto alquiler pague."},
+];
+document.getElementById('defs').innerHTML=defs.map(d=>`
+<div class="expand" onclick="this.classList.toggle('open')">
+  <div class="etitle">${d.t}<span class="earr">▶</span></div>
+  <div class="edef">${d.d}</div>
+</div>`).join('');
+
+// ===== MODEL CANVAS =====
+const W=860, H=340, PX=68, PY=18, PW=W-PX-28, PH=H-PY-48;
+function tx(h){return PX+h/24*PW;}
+function ty(g){return PY+PH-(g/12*PH);}
+function prod(hw){if(hw<=0)return 0; return Math.min(12,2.9*Math.pow(hw,0.72));}
+function prodTL(tl){return prod(24-tl);}
+function surv(hw){if(hw<=0)return 2.5; return 2.5+0.13*Math.pow(hw,1.15);}
+function survTL(tl){return surv(24-tl);}
+function ciRes(tl){if(tl<=0)return 99; return Math.max(0,2.5+2.8*Math.log(24/tl));}
+function ciThru(tl,tl0,g0){if(tl<=0)return 99; const a=2.8,u0=g0+a*Math.log(tl0); return Math.max(0,u0-a*Math.log(tl));}
+
+const SCs=[
+  {label:"1. Ángela independiente",angela:"9 fanegas (todo lo producido)",bruno:"0 fanegas",h:"8h trabajo / 16h libre",
+   pareto:true,pl:"Eficiente en Pareto — TMS=TMT. Ángela recibe todo el excedente.",
+   pts:[{id:'C',tl:16,g:prod(8),col:'#1D9E75',lbl:'C (independiente)'}],
+   showCD:false,showCI:true,ciTL:16,ciG:prod(8),
+   detail:[{t:"¿Qué ocurre?",d:"Ángela trabaja la tierra libremente. Elige 8h porque en ese punto TMS=TMT: la disyuntiva que está dispuesta a asumir se iguala con la que la tecnología le impone."},{t:"Sin Bruno",d:"No hay reparto. El excedente completo (4.5 fanegas sobre su opción de reserva) va para Ángela. Referencia para comparar los demás escenarios."}]},
+  {label:"2. Coacción (Bruno armado)",angela:"~4 fanegas (mínimo supervivencia)",bruno:"~6 fanegas (máximo posible)",h:"11h trabajo / 13h libre",
+   pareto:true,pl:"Eficiente en Pareto — TMT=TMS sobre restricción supervivencia. Profundamente injusto.",
+   pts:[{id:'A',tl:13,g:prod(11),col:'#E85D24',lbl:'A (frontera)'},{id:'B',tl:13,g:surv(11),col:'#E85D24',lbl:'B (Bruno max)'}],
+   showCD:false,showCI:false,
+   detail:[{t:"Bruno maximiza extracción",d:"Maximiza la distancia vertical entre la frontera factible y la restricción de supervivencia. Esto ocurre cuando TMT = TMS en la restricción de supervivencia → 11 horas de trabajo."},{t:"Condición técnica",d:"Con menos de 11h: TMT > TMS en la restricción → trabajar más extrae más. Con más de 11h: TMS > TMT → trabajar más le cuesta más a Ángela de lo que produce extra."}]},
+  {label:"3. Intercambio voluntario",angela:"4.5 fanegas (exactamente en su reserva)",bruno:"4.5 fanegas (todo el excedente)",h:"8h trabajo / 16h libre",
+   pareto:true,pl:"Eficiente en Pareto — TMS=TMT en CI reserva. Bruno captura TODO el excedente. Punto D.",
+   pts:[{id:'C',tl:16,g:prod(8),col:'#1D9E75',lbl:'C'},{id:'D',tl:16,g:ciRes(16),col:'#7f77dd',lbl:'D'}],
+   showCD:true,showCI:false,
+   detail:[{t:"La oferta 'o lo tomas o lo dejas'",d:"Bruno ofrece: 'trabaja mi tierra y págame 4.5 fanegas de alquiler'. Ángela acepta porque la deja exactamente en su utilidad de reserva. Si rechaza, está igual."},{t:"Bruno captura todo el excedente",d:"La distancia CD (4.5 fanegas) va íntegramente a Bruno. Ángela no recibe renta económica — está en su curva de indiferencia de reserva."}]},
+  {label:"4. Legislación laboral (4h)",angela:"4.5 fanegas + 20h tiempo libre",bruno:"~2 fanegas (cae de 4.5)",h:"4h trabajo / 20h libre (ley)",
+   pareto:false,pl:"NO eficiente en Pareto — TMT > TMS en F. Hay ganancias mutuas sin aprovechar.",
+   pts:[{id:'D',tl:16,g:ciRes(16),col:'#7f77dd',lbl:'D (antes)'},{id:'F',tl:20,g:ciRes(16),col:'#BA7517',lbl:'F (legislado)'}],
+   showCD:false,showCI:true,ciTL:20,ciG:ciRes(16),
+   detail:[{t:"La ley cambia el balance",d:"Misma cantidad de grano para Ángela pero 4h más de tiempo libre → curva de indiferencia superior. Bruno recibe menos. Ángela tiene ahora renta económica positiva."},{t:"¿Por qué es ineficiente?",d:"En F, TMT > TMS. Una hora más de trabajo produciría más grano del que Ángela necesitaría para compensar. Hay excedente conjunto sin aprovechar → mejora de Pareto posible hacia GH."}]},
+  {label:"5. Negociación (Punto H)",angela:"Más grano que en F (renta económica > 0)",bruno:"Media fanega más que EF",h:"8h trabajo / 16h libre (elegidas)",
+   pareto:true,pl:"Eficiente en Pareto (punto H en curva CD). Logra eficiencia Y distribución más justa.",
+   pts:[{id:'F',tl:20,g:ciRes(16),col:'#BA7517',lbl:'F'},{id:'H',tl:16,g:(ciRes(16)+prod(8))/2+0.4,col:'#185FA5',lbl:'H (negociado)'}],
+   showCD:true,showCI:false,
+   detail:[{t:"La negociación desde F",d:"Bruno propone: 'trabaja las horas que quieras y págame media fanega más que EF'. Ángela elige 8h donde TMS=TMT. El excedente conjunto aumenta."},{t:"Mejora de Pareto respecto de F",d:"Ambos están mejor en H que en F: Ángela tiene más grano que en F (aunque trabaja más horas), Bruno tiene más que en F. Es una mejora de Pareto — y además H está en la curva de eficiencia de Pareto."}]},
+];
+
+let curS=0;
+document.getElementById('scbtns').innerHTML=SCs.map((s,i)=>`<button class="scbtn${i===0?' on':''}" onclick="setS(${i},this)">${s.label}</button>`).join('');
+
+function setS(i,btn){
+  curS=i;
+  document.querySelectorAll('.scbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const s=SCs[i];
+  document.getElementById('sc-info').innerHTML=`
+<div style="font-size:13px;font-weight:600;margin-bottom:.4rem;color:var(--text)">${s.label}</div>
+<div class="g3">
+  <div class="stat"><div class="sv" style="font-size:12px">${s.angela}</div><div class="sl">Ángela obtiene</div></div>
+  <div class="stat"><div class="sv" style="font-size:12px">${s.bruno}</div><div class="sl">Bruno obtiene</div></div>
+  <div class="stat"><div class="sv" style="font-size:12px">${s.h}</div><div class="sl">Jornada laboral</div></div>
+</div>
+<div style="margin-top:.4rem"><span class="badge ${s.pareto?'bg':'br'}">${s.pl}</span></div>`;
+  document.getElementById('model-detail').innerHTML=s.detail.map(d=>`<div class="card2"><h3>${d.t}</h3><p>${d.d}</p></div>`).join('');
+  renderModel();
+}
+
+function renderModel(){
+  const canvas=document.getElementById('cv');
+  if(!canvas)return;
+  const ratio=window.devicePixelRatio||1;
+  const dark=window.matchMedia('(prefers-color-scheme:dark)').matches;
+  const cw=canvas.parentElement.clientWidth||860;
+  canvas.width=cw*ratio; canvas.height=H*ratio;
+  canvas.style.width=cw+'px'; canvas.style.height=H+'px';
+  const ctx=canvas.getContext('2d');
+  ctx.scale(ratio,ratio);
+  const scale=cw/W;
+  ctx.save(); ctx.scale(scale,1);
+  const textCol=dark?'#a8a6a0':'#5a5956';
+  const gridCol=dark?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.04)';
+  const axisCol=dark?'rgba(255,255,255,0.2)':'rgba(0,0,0,0.18)';
+  const bg=dark?'#222220':'#eeecea';
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=gridCol; ctx.lineWidth=1;
+  [0,3,6,9,12].forEach(g=>{ctx.beginPath();ctx.moveTo(PX,ty(g));ctx.lineTo(PX+PW,ty(g));ctx.stroke();});
+  [0,4,8,12,16,20,24].forEach(h=>{ctx.beginPath();ctx.moveTo(tx(h),PY);ctx.lineTo(tx(h),PY+PH);ctx.stroke();});
+  ctx.strokeStyle=axisCol; ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.moveTo(PX,PY);ctx.lineTo(PX,PY+PH+10);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(PX-10,PY+PH);ctx.lineTo(PX+PW,PY+PH);ctx.stroke();
+  ctx.fillStyle=textCol; ctx.font=`10px system-ui,sans-serif`;
+  ctx.textAlign='center';
+  [0,4,8,12,16,20,24].forEach(h=>ctx.fillText(h+'h',tx(h),PY+PH+22));
+  ctx.textAlign='right';
+  [0,3,6,9,12].forEach(g=>ctx.fillText(g,PX-7,ty(g)+3));
+  ctx.save();ctx.translate(12,PY+PH/2);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillText('Grano',0,0);ctx.restore();
+  ctx.textAlign='center';ctx.fillText('Tiempo libre de Ángela (horas)',PX+PW/2,H-4);
+  // Frontera factible
+  ctx.beginPath();ctx.strokeStyle='#7f77dd';ctx.lineWidth=2;
+  let first=true;
+  for(let tl=24;tl>=0;tl-=0.15){const g=prodTL(tl);if(first){ctx.moveTo(tx(tl),ty(g));first=false;}else ctx.lineTo(tx(tl),ty(g));}
+  ctx.stroke();
+  ctx.fillStyle='#7f77dd';ctx.font='bold 10px system-ui,sans-serif';ctx.textAlign='left';ctx.fillText('Frontera factible',tx(1),ty(prodTL(0))-6);
+  // Restricción supervivencia
+  ctx.beginPath();ctx.strokeStyle='#E85D24';ctx.lineWidth=1.5;ctx.setLineDash([5,3]);first=true;
+  for(let tl=24;tl>=0;tl-=0.15){const g=survTL(tl);if(first){ctx.moveTo(tx(tl),ty(g));first=false;}else ctx.lineTo(tx(tl),ty(g));}
+  ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#993C1D';ctx.font='10px system-ui,sans-serif';ctx.textAlign='right';ctx.fillText('Restricción supervivencia',tx(24)-3,ty(survTL(24))-5);
+  // CI Reserva
+  ctx.beginPath();ctx.strokeStyle='#1D9E75';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);first=true;
+  for(let tl=24;tl>=1.5;tl-=0.15){const g=ciRes(tl);if(g>12||g<0)continue;if(first){ctx.moveTo(tx(tl),ty(g));first=false;}else ctx.lineTo(tx(tl),ty(g));}
+  ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#0F6E56';ctx.font='10px system-ui,sans-serif';ctx.textAlign='right';ctx.fillText('CI de reserva',tx(24)-3,ty(ciRes(24))+14);
+  const s=SCs[curS];
+  // CD line
+  if(s.showCD){
+    const gC=prod(8),gD=ciRes(16);
+    ctx.beginPath();ctx.strokeStyle='#1D9E75';ctx.lineWidth=2.5;ctx.setLineDash([7,3]);
+    ctx.moveTo(tx(16),ty(gC));ctx.lineTo(tx(16),ty(gD));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#0F6E56';ctx.font='bold 10px system-ui,sans-serif';ctx.textAlign='left';ctx.fillText('CD (curva efic.Pareto)',tx(16)+7,ty((gC+gD)/2));
+  }
+  // CI through point
+  if(s.showCI){
+    ctx.beginPath();ctx.strokeStyle='#1D9E75';ctx.lineWidth=1.2;ctx.setLineDash([3,2]);first=true;
+    for(let tl=24;tl>=1;tl-=0.15){const g=ciThru(tl,s.ciTL,s.ciG);if(g>12||g<0)continue;if(first){ctx.moveTo(tx(tl),ty(g));first=false;}else ctx.lineTo(tx(tl),ty(g));}
+    ctx.stroke();ctx.setLineDash([]);
+  }
+  // Points
+  s.pts.forEach(pt=>{
+    const x=tx(pt.tl),y=ty(pt.g);
+    ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fillStyle=pt.col+'30';ctx.fill();
+    ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle=pt.col;ctx.fill();
+    ctx.strokeStyle=dark?'#222220':'#fff';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.fillStyle=pt.col;ctx.font='bold 11px system-ui,sans-serif';
+    ctx.textAlign=pt.tl>18?'right':'left';
+    ctx.fillText(pt.lbl,x+(pt.tl>18?-8:8),y-10);
+    ctx.beginPath();ctx.strokeStyle=pt.col+'80';ctx.lineWidth=0.7;ctx.setLineDash([3,3]);
+    ctx.moveTo(x,y);ctx.lineTo(x,PY+PH);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(PX,y);ctx.stroke();
+    ctx.setLineDash([]);
+  });
+  ctx.restore();
+}
+setS(0,document.querySelector('.scbtn'));
+window.addEventListener('resize',()=>{if(document.getElementById('s-m').classList.contains('on'))renderModel();});
+window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{renderModel();renderLorenz();});
+
+// ===== LORENZ CANVAS =====
+const ginis=[
+  {l:'Royal Rover (piratas)',g:0.06,c:'#1D9E75'},
+  {l:'Armada británica Active',g:0.59,c:'#7f77dd'},
+  {l:'Armada británica Favourite',g:0.60,c:'#534AB7'},
+  {l:'Pueblo c/terratenientes',g:0.90,c:'#E85D24'},
+  {l:'Países Bajos (ing. mercado)',g:0.47,c:'#378ADD'},
+  {l:'Países Bajos (ing. disponible)',g:0.25,c:'#3b6d11'},
+  {l:'Op. Barga (antes)',g:0.40,c:'#BA7517'},
+  {l:'Op. Barga (después)',g:0.15,c:'#1D9E75'},
+];
+document.getElementById('gbars').innerHTML=ginis.map(g=>`
+<div class="gbar">
+  <div style="width:220px;font-size:11px;color:var(--text2);flex-shrink:0">${g.l}</div>
+  <div class="gtrack"><div class="gfill" style="width:${g.g*100}%;background:${g.c}"></div></div>
+  <div style="font-size:12px;font-weight:600;min-width:32px;text-align:right;color:var(--text)">${g.g.toFixed(2)}</div>
+</div>`).join('');
+
+function renderLorenz(){
+  const canvas=document.getElementById('lcv');
+  if(!canvas)return;
+  const ratio=window.devicePixelRatio||1;
+  const dark=window.matchMedia('(prefers-color-scheme:dark)').matches;
+  const cw=canvas.parentElement.clientWidth||860;
+  const ch=320;
+  canvas.width=cw*ratio; canvas.height=ch*ratio;
+  canvas.style.width=cw+'px'; canvas.style.height=ch+'px';
+  const ctx=canvas.getContext('2d');
+  ctx.scale(ratio,ratio);
+  const lPX=70,lPY=18,lPW=cw-lPX-30,lPH=ch-lPY-48;
+  function lx(p){return lPX+p/100*lPW;}
+  function ly(p){return lPY+lPH-(p/100*lPH);}
+  const textCol=dark?'#a8a6a0':'#5a5956';
+  const bg=dark?'#222220':'#eeecea';
+  ctx.fillStyle=bg; ctx.fillRect(0,0,cw,ch);
+  ctx.fillStyle=dark?'#2a2a28':'#f7f6f2'; ctx.beginPath();
+  ctx.roundRect(lPX,lPY,lPW,lPH,4); ctx.fill();
+  ctx.strokeStyle=dark?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.06)'; ctx.lineWidth=1;
+  [0,25,50,75,100].forEach(v=>{
+    ctx.beginPath();ctx.moveTo(lPX,ly(v));ctx.lineTo(lPX+lPW,ly(v));ctx.stroke();
+    ctx.beginPath();ctx.moveTo(lx(v),lPY);ctx.lineTo(lx(v),lPY+lPH);ctx.stroke();
+  });
+  ctx.strokeStyle=dark?'rgba(255,255,255,0.15)':'rgba(0,0,0,0.12)'; ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.moveTo(lPX,lPY+lPH);ctx.lineTo(lPX+lPW,lPY+lPH);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(lPX,lPY);ctx.lineTo(lPX,lPY+lPH);ctx.stroke();
+  ctx.fillStyle=textCol; ctx.font='10px system-ui,sans-serif';
+  ctx.textAlign='center';
+  [0,25,50,75,100].forEach(v=>ctx.fillText(v+'%',lx(v),lPY+lPH+20));
+  ctx.textAlign='right';
+  [0,25,50,75,100].forEach(v=>ctx.fillText(v+'%',lPX-5,ly(v)+3));
+  ctx.textAlign='center'; ctx.fillText('Participación acumulada en la población (%)',lPX+lPW/2,ch-4);
+  ctx.save();ctx.translate(12,lPY+lPH/2);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillText('Participación acumulada en ingresos (%)',0,0);ctx.restore();
+  // 45° line
+  ctx.beginPath();ctx.strokeStyle=textCol;ctx.lineWidth=1;ctx.setLineDash([6,4]);
+  ctx.moveTo(lPX,lPY+lPH);ctx.lineTo(lPX+lPW,lPY);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=textCol;ctx.font='10px system-ui,sans-serif';ctx.textAlign='center';
+  ctx.save();ctx.translate(lx(55),ly(60));ctx.rotate(-Math.atan(lPH/lPW));ctx.fillText('Igualdad perfecta',0,-6);ctx.restore();
+  // Lorenz curves
+  const curves=[
+    {g:0.06,c:'#1D9E75',lbl:'Royal Rover (0.06)'},
+    {g:0.59,c:'#7f77dd',lbl:'Armada Active (0.59)'},
+    {g:0.90,c:'#E85D24',lbl:'Terratenientes (0.90)'},
+  ];
+  curves.forEach(cv=>{
+    ctx.beginPath();ctx.strokeStyle=cv.c;ctx.lineWidth=2.2;
+    for(let i=0;i<=100;i+=0.5){
+      const p=i/100;
+      // Lorenz from Gini: y = p + (1-G)*p*(1-p) -- approximate
+      const G=cv.g;
+      // Better: generalized Pareto-like lorenz: L(p) = p^(1/(1-G))
+      const y=Math.pow(p,1/(1-G*0.7+0.01));
+      if(i===0)ctx.moveTo(lx(i),ly(y*100));
+      else ctx.lineTo(lx(i),ly(y*100));
+    }
+    ctx.stroke();
+  });
+  // Legend
+  let legY=lPY+16;
+  curves.forEach(cv=>{
+    ctx.beginPath();ctx.strokeStyle=cv.c;ctx.lineWidth=2.2;
+    ctx.moveTo(lPX+12,legY);ctx.lineTo(lPX+36,legY);ctx.stroke();
+    ctx.fillStyle=textCol;ctx.font='10px system-ui,sans-serif';ctx.textAlign='left';
+    ctx.fillText(cv.lbl,lPX+40,legY+3);
+    legY+=16;
+  });
+}
+
+// ===== FLASHCARDS =====
+const fcards=[
+  {q:"¿Cuándo una asignación es eficiente en términos de Pareto?",a:"Cuando no existe ninguna alternativa factible donde al menos una persona esté mejor y nadie peor. No implica justicia — una distribución muy desigual puede ser eficiente en Pareto. En el modelo: cuando TMS = TMT."},
+  {q:"¿Cuál es la condición de óptimo TMS = TMT? ¿Qué pasa si no se cumple?",a:"TMS = TMT es la condición de eficiencia de Pareto. Si TMT > TMS: una hora más de trabajo produce más grano del necesario para compensar a Ángela → hay excedente sin aprovechar (punto F). Si TMS > TMT: trabajar más le costaría demasiado a Ángela."},
+  {q:"¿Por qué Bruno ordena 11 horas de trabajo en el escenario de coacción?",a:"Porque en ese punto se maximiza la distancia vertical entre la frontera factible y la restricción de supervivencia biológica. Es donde TMT = TMS sobre la restricción de supervivencia. Con más o menos horas, Bruno obtendría menos grano."},
+  {q:"¿Por qué Ángela siempre elige 8 horas de trabajo, sin importar el alquiler?",a:"Por la cuasilinealidad de sus preferencias: su TMS no cambia con la cantidad de grano que consume. Siempre optimiza en TMS = TMT que corresponde a 8h, independientemente del alquiler (mientras obtenga al menos su utilidad de reserva)."},
+  {q:"¿Por qué el punto F NO es eficiente en Pareto?",a:"Porque TMT > TMS en F. Una hora más de trabajo de Ángela produciría más grano del que necesitaría para compensar la pérdida de tiempo libre. Hay excedente conjunto sin aprovechar. Existe una mejora de Pareto hacia puntos en el segmento GH de la curva de eficiencia de Pareto."},
+  {q:"¿Qué representa la curva de eficiencia de Pareto CD?",a:"El conjunto de todas las asignaciones eficientes (TMS=TMT). En todos los puntos de CD: Ángela trabaja 8h, se producen 9 fanegas, excedente = 4.5 fanegas. La diferencia es solo quién recibe ese excedente: C = todo Ángela; D = todo Bruno; H = reparto intermedio."},
+  {q:"¿Cuáles son los dos tipos de juicios de justicia?",a:"Sustantivos: evalúan qué tan desigual es el resultado (ingresos, felicidad, libertad) — solo necesitas ver la asignación final. Procedimentales: evalúan cómo se generó la asignación (¿voluntario? ¿igualdad de oportunidades? ¿mérito?) — necesitas conocer las reglas del juego."},
+  {q:"¿Qué es el coeficiente de Gini y cómo se calcula?",a:"Medida de desigualdad que va de 0 (igualdad perfecta) a 1 (un individuo lo recibe todo). Se calcula como A/(A+B), donde A es el área entre la curva de Lorenz y la línea de 45°, y B es el área restante bajo esa diagonal. Gini alto = curva de Lorenz muy alejada de la diagonal."},
+  {q:"¿Qué logró la Operación Barga en Bengala Occidental?",a:"Subió la participación de los bargadars del 50% al 75% de la cosecha. Generó dos efectos: mayor incentivo para trabajar intensamente (retienen más de cada fanega extra) e incentivo para invertir en la tierra (seguridad de tenencia). Productividad creció ~28%, Gini bajó de 0.40 a 0.15."},
+  {q:"¿Cuáles son las 3 lecciones de Ángela y Bruno?",a:"1) Quien tiene poder 'o lo tomas o lo dejas' captura todo el excedente (eficiente pero injusto — punto D). 2) La política puede lograr más justicia pero puede generar ineficiencia (punto F). 3) Legislación + negociación puede lograr eficiencia Y justicia simultáneamente (punto H)."},
+  {q:"¿Qué es el velo de la ignorancia de Rawls?",a:"Propuesta de 3 pasos: (1) la justicia se aplica a todos por igual; (2) imaginar que no sabemos qué posición ocuparemos en la sociedad (rico/pobre, mayoría/minoría); (3) elegir instituciones como si fuéramos a entrar en cualquier posición con igual probabilidad. Obliga a evaluar como un 'extranjero imparcial'."},
+  {q:"¿Por qué la eficiencia de Pareto no es suficiente para juzgar una asignación?",a:"Cuatro límites: (1) puede haber múltiples asignaciones eficientes entre las que Pareto no elige; (2) no puede comparar asignaciones eficientes entre sí si implican ganadores y perdedores; (3) eficiente ≠ justo (B es eficiente e injusto); (4) una asignación ineficiente puede ser socialmente preferible (F sobre D por razones de justicia)."},
+];
+let curF=0;
+function renderF(){
+  document.getElementById('fcn').textContent=`${curF+1} / ${fcards.length}`;
+  const c=fcards[curF];
+  document.getElementById('fcwrap').innerHTML=`
+<div class="flashcard" onclick="this.classList.toggle('flip')">
+  <div class="fci">
+    <div class="fcf"><div><div class="fq">${c.q}</div><div class="fh">Clic para ver la respuesta</div></div></div>
+    <div class="fcb"><div class="fa">${c.a}</div></div>
+  </div>
+</div>`;
+}
+function prevF(){curF=(curF-1+fcards.length)%fcards.length;renderF();}
+function nextF(){curF=(curF+1)%fcards.length;renderF();}
+renderF();
+
+// ===== QUIZ =====
+const Qs=[
+  {q:"¿Cuál afirmación sobre la eficiencia de Pareto es CORRECTA?",opts:["Si una asignación es eficiente en Pareto, es la más justa posible","Si una asignación es eficiente en Pareto, no se puede mejorar a nadie sin empeorar a otro","Solo puede haber una asignación eficiente en Pareto por problema","Una asignación eficiente en Pareto siempre supera a una ineficiente"],ans:1,exp:"Eficiencia de Pareto significa que no existe mejora de Pareto posible — no se puede mejorar a alguien sin perjudicar a otro. No implica justicia. Pueden existir múltiples asignaciones eficientes (C, D, B, H son todas eficientes). Y una ineficiente como F puede ser preferida a una eficiente como D por razones de justicia."},
+  {q:"En la coacción, Bruno ordena 11 horas de trabajo (y no más ni menos) porque:",opts:["11h es el máximo físicamente posible para Ángela","Con 11h se maximiza la diferencia vertical entre la frontera factible y la restricción de supervivencia biológica (TMT = TMS en restricción superv.)","Con 11h Ángela produce exactamente lo que Bruno quiere consumir","Bruno elige 11h por costumbre y convención"],ans:1,exp:"Bruno maximiza lo que puede extraer = producción de Ángela − mínimo de supervivencia. Esa diferencia vertical se maximiza cuando TMT = TMS sobre la restricción biológica. Con menos de 11h, la restricción es más plana que la frontera → queda margen. Con más de 11h, ocurre lo contrario."},
+  {q:"¿Por qué Ángela elige 8h de trabajo en el intercambio voluntario, sin importar el alquiler?",opts:["Porque Bruno exige 8h en el contrato de arrendamiento","Porque la cuasilinealidad de sus preferencias implica que su TMS no varía con el grano, y siempre elige donde TMS = TMT","Porque la ley lo determina así","Porque 8h es el único punto donde Ángela obtiene utilidad positiva"],ans:1,exp:"La cuasilinealidad significa que la pendiente de las curvas de indiferencia de Ángela no cambia verticalmente — su TMS es la misma para cualquier nivel de grano al mismo nivel de tiempo libre. Por tanto, el punto donde TMS=TMT siempre corresponde a 8h, independientemente del alquiler pagado."},
+  {q:"El punto F (resultado legislado, 4h) NO es eficiente en Pareto porque:",opts:["Ángela está peor que en su opción de reserva en F","Bruno obtiene menos grano que en todos los demás escenarios","En F, TMT > TMS: si Ángela trabajara más horas, el excedente conjunto aumentaría — hay ganancias mutuas sin aprovechar","La legislación viola los derechos de propiedad de Bruno"],ans:2,exp:"En F, TMT > TMS. Esto significa que una hora adicional de trabajo produce más grano del que Ángela necesitaría para sentirse compensada (mantener misma utilidad). Hay excedente conjunto sin aprovechar → existe una mejora de Pareto disponible hacia el segmento GH de la curva de eficiencia de Pareto."},
+  {q:"La curva de eficiencia de Pareto (CD) representa:",opts:["El conjunto de asignaciones biológicamente factibles","Todos los puntos donde TMS = TMT, con Ángela trabajando 8h, y un excedente de 4.5 fanegas que se reparte diferente en cada punto","El conjunto de asignaciones donde Bruno obtiene el máximo posible","Las asignaciones donde Ángela está mejor que en su opción de reserva"],ans:1,exp:"En todos los puntos de CD: Ángela trabaja 8h, se producen 9 fanegas, y hay un excedente de 4.5 fanegas. Lo que varía es la distribución. En C, Ángela recibe todo el excedente (9 fanegas). En D, Bruno recibe todo (Ángela en su curva de reserva, Bruno se lleva 4.5). En puntos intermedios como H, ambos comparten el excedente."},
+  {q:"Un coeficiente de Gini de 0.06 como el del Royal Rover indica:",opts:["Alta desigualdad — pocas personas tienen casi todo el ingreso","Desigualdad moderada — similar a economías desarrolladas actuales","Muy baja desigualdad — distribución casi igualitaria, curva de Lorenz muy cerca de la diagonal de 45°","Desigualdad perfecta — una persona lo recibe todo"],ans:2,exp:"El Gini va de 0 (igualdad perfecta) a 1 (máxima desigualdad). El Royal Rover con 0.06 tenía una distribución casi perfectamente igualitaria — los piratas compartían el botín de forma muy equitativa por sus instituciones democráticas. Contraste: Armada Británica ≈ 0.59, pueblo con terratenientes ≈ 0.90."},
+  {q:"¿Cuál es la diferencia entre justicia SUSTANTIVA y PROCEDIMENTAL?",opts:["La sustantiva evalúa las reglas del juego; la procedimental evalúa el resultado final","La sustantiva evalúa qué tan desigual es el resultado (ingresos, felicidad, libertad); la procedimental evalúa cómo se llegó a esa asignación (voluntariedad, igualdad de oportunidades, mérito)","La sustantiva es objetiva y medible; la procedimental es subjetiva","Solo los juicios sustantivos son relevantes para la economía"],ans:1,exp:"Juicios sustantivos: solo requieren conocer la asignación final — ¿qué tan desigual es? Juicios procedimentales: requieren conocer las reglas del juego — ¿fue voluntario? ¿hubo discriminación? ¿se respetó el mérito? Ambos son relevantes. Un resultado igualitario puede ser procedimentalmente injusto (obtenido por fraude) y uno desigual puede ser procedimentalmente justo."},
+  {q:"¿Qué logró la Operación Barga y por qué fue económicamente exitosa?",opts:["Eliminó a los terratenientes ineficientes, concentrando la producción en los mejores agricultores","Al subir la participación de los bargadars del 50% al 75%, aumentaron sus incentivos para trabajar e invertir, creciendo la productividad ~28% y reduciendo el Gini de 0.40 a 0.15","Solo redistribuyó el ingreso sin cambiar el nivel de producción total","Fracasó económicamente pero fue políticamente exitosa para el Frente de Izquierda"],ans:1,exp:"Generó dos efectos sobre la eficiencia: (1) incentivos para trabajar más — al retener 75%, cada fanega extra beneficia más al agricultor; (2) incentivos para invertir en la tierra — con seguridad de tenencia, los bargadars esperaban cosechar los frutos de sus mejoras. Es un ejemplo clave donde mayor justicia y mayor eficiencia coexistieron — como el punto H del modelo."},
+  {q:"Pasar del punto F al punto H es una mejora de Pareto porque:",opts:["Solo Ángela mejora respecto de F, mientras Bruno queda igual","Solo Bruno mejora respecto de F al recibir más grano","Ambos están mejor en H que en F: el excedente conjunto es mayor (TMS=TMT en H) y ambos reciben más grano","H y F son equivalentes — la misma asignación con distinto nombre"],ans:2,exp:"H es una mejora de Pareto respecto de F: en H, Ángela trabaja 8h (TMS=TMT), el excedente conjunto es 4.5 fanegas vs ~2.5 en F. Ángela recibe más que en F (tiene renta económica). Bruno también recibe más que en F. Ambos mejoran → mejora de Pareto. Además H está en la curva de eficiencia de Pareto."},
+  {q:"El velo de la ignorancia de Rawls propone que para emitir juicios justos sobre instituciones debemos:",opts:["Dar siempre más peso a las preferencias de los más pobres","Imaginar que no sabemos qué posición ocuparemos en la sociedad, eligiendo instituciones como si pudiéramos estar en cualquier posición con igual probabilidad","Consultar a un panel de expertos en ética completamente imparciales","Maximizar el bienestar total de la sociedad sin importar la distribución entre sus miembros"],ans:1,exp:"Rawls propone imaginar que nos encontramos detrás de un 'velo de ignorancia': no sabemos si seremos ricos o pobres, de la mayoría o minoría, sanos o enfermos. Desde ahí, elegimos las instituciones para la sociedad como si fuéramos a entrar en ella con igual probabilidad de ocupar cualquier posición. Esto obliga a tomar en cuenta los intereses de todos, no solo los propios."},
+];
+let Ans=new Array(Qs.length).fill(null), Sc=0;
+function renderQ(){
+  document.getElementById('qw').innerHTML=Qs.map((q,qi)=>`
+<div class="qbox">
+  <div class="qtxt">${qi+1}. ${q.q}</div>
+  ${q.opts.map((o,oi)=>`<div class="opt" id="o${qi}_${oi}" onclick="pick(${qi},${oi})">${o}</div>`).join('')}
+  <div class="expl" id="ex${qi}"></div>
+</div>`).join('');
+}
+function pick(qi,oi){
+  if(Ans[qi]!==null)return;
+  Ans[qi]=oi;
+  const q=Qs[qi],ok=oi===q.ans;
+  if(ok)Sc++;
+  for(let i=0;i<q.opts.length;i++){
+    const e=document.getElementById(`o${qi}_${i}`);
+    e.classList.add('off');
+    if(i===q.ans)e.classList.add('ok');
+    else if(i===oi&&!ok)e.classList.add('bad');
+  }
+  const ex=document.getElementById(`ex${qi}`);
+  ex.textContent=q.exp; ex.classList.add('on',ok?'ok':'bad');
+  const done=Ans.filter(a=>a!==null).length;
+  document.getElementById('pf').style.width=(done/Qs.length*100)+'%';
+  document.getElementById('ps').textContent=`${Sc} / ${Qs.length}`;
+  if(done===Qs.length){
+    document.getElementById('rb').style.display='inline-flex';
+    const scoreEl=document.createElement('div');
+    scoreEl.className='score-display';
+    scoreEl.innerHTML=`<div class="big">${Sc}/${Qs.length}</div><div class="lbl">${Sc>=8?'¡Excelente! Estás listo para el control 🎉':Sc>=6?'Bien — repasa las respuestas incorrectas 📖':'Sigue estudiando — revisa las flashcards 💪'}</div>`;
+    document.getElementById('qw').appendChild(scoreEl);
+  }
+}
+function resetQ(){
+  Ans=new Array(Qs.length).fill(null); Sc=0;
+  document.getElementById('pf').style.width='0%';
+  document.getElementById('ps').textContent='0 / '+Qs.length;
+  document.getElementById('rb').style.display='none';
+  renderQ();
+}
+renderQ();
+
+// Init lorenz on first view
+document.querySelector('[onclick="T(\'g\',this)"]').addEventListener('click',()=>setTimeout(renderLorenz,50));
+</script>
+</body>
+</html>
